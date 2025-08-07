@@ -41,6 +41,35 @@ export default function ProductPage({ dataArr, setDataArr }) {
     );
   };
 
+  const decreaseQuantity = (index) => {
+    let newDataArr;
+
+    setDataArr((prev) => {
+      newDataArr = prev.map((item, i) => {
+        if (i === index) {
+          const newQuantity = item.quantity - 1;
+          return {
+            ...item,
+            quantity: newQuantity,
+            toCart: newQuantity === 0 ? false : true,
+          };
+        }
+        return item;
+      });
+      return newDataArr;
+    });
+
+    setCartArr((prev) => {
+      if (newDataArr[index].toCart === false) {
+        return prev.filter((item) => item.id !== newDataArr[index].id);
+      } else {
+        return prev.map((item) =>
+          item.id === newDataArr[index].id ? { ...newDataArr[index] } : item
+        );
+      }
+    });
+  };
+
   useEffect(() => {
     console.log(cartArr);
   }, [dataArr]);
@@ -95,7 +124,10 @@ export default function ProductPage({ dataArr, setDataArr }) {
                 >
                   {item.toCart ? (
                     <>
-                      <div className={styles.desserts__quantityButton}>
+                      <div
+                        className={styles.desserts__quantityButton}
+                        onClick={() => decreaseQuantity(index)}
+                      >
                         <img src={minusIcon} alt="decrease item" />
                       </div>
                       <p>{item.quantity}</p>
