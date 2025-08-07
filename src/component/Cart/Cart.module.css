@@ -23,3 +23,10 @@
   font-size: 1.2rem;
   text-align: center;
 }
+
+@media (min-width: 48em) {
+  .cart {
+    height: fit-content;
+    min-width: 25rem;
+  }
+}
