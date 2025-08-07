@@ -1,0 +1,78 @@
+.desserts {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.desserts__title {
+  color: hsl(14, 65%, 9%);
+  font-size: 2.5rem;
+}
+
+.desserts__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.desserts__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+}
+
+.desserts__imageWrapper {
+  height: 20rem;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.desserts__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.desserts__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.desserts__category {
+  color: hsl(7, 20%, 60%);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.desserts__name {
+  color: hsl(14, 65%, 9%);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.desserts__price {
+  color: hsl(14, 86%, 42%);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.desserts__addToCart {
+  font-weight: 600;
+  position: absolute;
+  left: 50%;
+  bottom: 19.5%;
+  transform: translateX(-50%);
+  padding: 1rem 2rem;
+  border-radius: 27px;
+  border: solid;
+  border-color: hsl(7, 20%, 60%);
+  border-width: 1px;
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

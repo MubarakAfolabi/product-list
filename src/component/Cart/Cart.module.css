@@ -1,0 +1,25 @@
+.cart {
+  background-color: white;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.cart__title {
+  color: hsl(14, 86%, 42%);
+}
+
+.cart__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cart__emptyText {
+  color: hsl(12, 20%, 44%);
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-align: center;
+}
