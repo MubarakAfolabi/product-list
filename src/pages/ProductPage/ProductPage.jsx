@@ -116,7 +116,7 @@ export default function ProductPage({ dataArr, setDataArr }) {
         </section>
       </div>
 
-      <Cart dataArr={dataArr} />
+      <Cart dataArr={dataArr} setDataArr={setDataArr} />
     </div>
   );
 }

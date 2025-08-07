@@ -3,9 +3,30 @@ import styles from "./Cart.module.css";
 import emptyImg from "../../assets/images/illustration-empty-cart.svg";
 import deleteIcon from "../../assets/icon/icon-remove-item.svg";
 import carbonNeutalIcon from "../../assets/icon/icon-carbon-neutral.svg";
+import { useEffect, useState } from "react";
 
-export default function Cart({ dataArr }) {
-  const cart = dataArr.filter((item) => item.toCart === true);
+export default function Cart({ dataArr, setDataArr }) {
+  const [cart, setCart] = useState([]);
+  const [totalAmount, setTotalAmount] = useState();
+
+  const deleteItem = (id) => {
+    setDataArr((prev) =>
+      prev.map((item) =>
+        id === item.id ? { ...item, quantity: 0, toCart: false } : item
+      )
+    );
+  };
+
+  useEffect(() => {
+    const filteredArr = dataArr.filter((item) => item.toCart === true);
+    const total = cart.reduce(
+      (curr, item) => curr + item.quantity * item.price,
+      0
+    );
+
+    setCart(filteredArr);
+    setTotalAmount(total);
+  }, [dataArr, cart]);
 
   return (
     <>
@@ -23,9 +44,9 @@ export default function Cart({ dataArr }) {
             <ul className={styles.cart__list}>
               {cart.map((item, index) => {
                 return (
-                  <>
+                  <div key={item.id} className={styles.cart__itemWrapper}>
                     {index !== 0 && <hr className={styles.cart__break} />}
-                    <li key={item.id} className={styles.cart__item}>
+                    <li className={styles.cart__item}>
                       <div className={styles.cart__itemInfo}>
                         <h3 className={styles.cart__itemName}>{item.name}</h3>
                         <div className={styles.cart__itemDetails}>
@@ -40,11 +61,14 @@ export default function Cart({ dataArr }) {
                           </p>
                         </div>
                       </div>
-                      <div className={styles.cart__delete}>
+                      <div
+                        className={styles.cart__delete}
+                        onClick={() => deleteItem(item.id)}
+                      >
                         <img src={deleteIcon} alt="delete item" />
                       </div>
                     </li>
-                  </>
+                  </div>
                 );
               })}
             </ul>
@@ -53,7 +77,9 @@ export default function Cart({ dataArr }) {
 
             <div className={styles.cart__summary}>
               <p className={styles.cart__summaryText}>Order Total</p>
-              <p className={styles.cart__summaryTotal}>$46.50</p>
+              <p className={styles.cart__summaryTotal}>
+                ${totalAmount.toFixed(2)}
+              </p>
             </div>
 
             <div className={styles.cart__note}>

@@ -38,6 +38,12 @@
   align-items: center;
 }
 
+.cart__itemWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 .cart__itemInfo {
   display: flex;
   flex-direction: column;
