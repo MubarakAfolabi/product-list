@@ -2,50 +2,29 @@ import styles from "./ProductPage.module.css";
 
 import cartIcon from "../../assets/icon/icon-add-to-cart.svg";
 import Cart from "../../component/Cart/Cart.jsx";
-import { useEffect, useState } from "react";
-
 import minusIcon from "../../assets/icon/icon-decrement-quantity.svg";
 import addIcon from "../../assets/icon/icon-increment-quantity.svg";
 
 export default function ProductPage({ dataArr, setDataArr }) {
-  const [cartArr, setCartArr] = useState([]);
-
   const addToCart = (index) => {
-    let newDataArr;
-
-    setDataArr((prev) => {
-      newDataArr = prev.map((item, i) =>
+    setDataArr((prev) =>
+      prev.map((item, i) =>
         i === index ? { ...item, toCart: true, quantity: 1 } : item
-      );
-      return newDataArr;
-    });
-
-    setCartArr((prev) => [...prev, newDataArr[index]]);
+      )
+    );
   };
 
   const increaseQuantity = (index) => {
-    let newDataArr;
-
-    setDataArr((prev) => {
-      newDataArr = prev.map((item, i) =>
+    setDataArr((prev) =>
+      prev.map((item, i) =>
         i === index ? { ...item, quantity: item.quantity + 1 } : item
-      );
-
-      return newDataArr;
-    });
-
-    setCartArr((prev) =>
-      prev.map((item) =>
-        item.id === newDataArr[index].id ? { ...newDataArr[index] } : item
       )
     );
   };
 
   const decreaseQuantity = (index) => {
-    let newDataArr;
-
     setDataArr((prev) => {
-      newDataArr = prev.map((item, i) => {
+      const newDataArr = prev.map((item, i) => {
         if (i === index) {
           const newQuantity = item.quantity - 1;
           return {
@@ -58,21 +37,7 @@ export default function ProductPage({ dataArr, setDataArr }) {
       });
       return newDataArr;
     });
-
-    setCartArr((prev) => {
-      if (newDataArr[index].toCart === false) {
-        return prev.filter((item) => item.id !== newDataArr[index].id);
-      } else {
-        return prev.map((item) =>
-          item.id === newDataArr[index].id ? { ...newDataArr[index] } : item
-        );
-      }
-    });
   };
-
-  useEffect(() => {
-    console.log(cartArr);
-  }, [dataArr]);
 
   return (
     <div className={styles.desserts}>
@@ -151,7 +116,7 @@ export default function ProductPage({ dataArr, setDataArr }) {
         </section>
       </div>
 
-      <Cart />
+      <Cart dataArr={dataArr} />
     </div>
   );
 }

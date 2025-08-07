@@ -1,7 +1,7 @@
 import "./App.css";
 import ProductPage from "./pages/ProductPage/ProductPage.jsx";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import waffleThumbnail from "./assets/images/image-waffle-thumbnail.jpg";
 import waffleMobile from "./assets/images/image-waffle-mobile.jpg";

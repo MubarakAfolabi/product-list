@@ -73,7 +73,7 @@
   bottom: 19.5%;
   transform: translateX(-50%);
   padding: 1rem 1rem;
-  width: 10rem;
+  width: 12rem;
   border-radius: 27px;
   border: solid;
   border-color: hsl(14, 86%, 42%);
@@ -93,8 +93,8 @@
 }
 
 .desserts__quantityButton {
-  height: 1.2rem;
-  width: 1.2rem;
+  height: 1.5rem;
+  width: 1.5rem;
   border: solid;
   border-width: 1.5px;
   border-radius: 50%;
