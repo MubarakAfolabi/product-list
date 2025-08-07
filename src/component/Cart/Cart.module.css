@@ -137,7 +137,9 @@
   border-radius: 37.5px;
   cursor: pointer;
 }
-
+.cart__confirmButton:hover {
+  background-color: hsl(15, 71%, 35%);
+}
 .cart__break {
   background-color: hsl(13, 31%, 94%);
   border: none;

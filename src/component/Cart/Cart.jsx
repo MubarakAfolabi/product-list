@@ -9,6 +9,7 @@ export default function Cart({
   totalAmount,
   setDataArr,
   setOrderedMessage,
+  keyDown,
 }) {
   const deleteCartItem = (id) => {
     setDataArr((prev) =>
@@ -54,6 +55,11 @@ export default function Cart({
                       <div
                         className={styles.cart__delete}
                         onClick={() => deleteCartItem(item.id)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) =>
+                          keyDown(e, () => deleteCartItem(item.id))
+                        }
                       >
                         <img src={deleteIcon} alt="delete item" />
                       </div>
@@ -80,6 +86,7 @@ export default function Cart({
             </div>
 
             <button
+              aria-label="confirm order"
               className={styles.cart__confirmButton}
               onClick={() => setOrderedMessage(true)}
             >

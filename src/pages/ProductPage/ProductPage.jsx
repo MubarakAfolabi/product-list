@@ -3,8 +3,6 @@ import { useState, useEffect } from "react";
 
 import cartIcon from "../../assets/icon/icon-add-to-cart.svg";
 import Cart from "../../component/Cart/Cart.jsx";
-import minusIcon from "../../assets/icon/icon-decrement-quantity.svg";
-import addIcon from "../../assets/icon/icon-increment-quantity.svg";
 import checkIcon from "../../assets/icon/icon-order-confirmed.svg";
 
 export default function ProductPage({ dataArr, setDataArr }) {
@@ -53,6 +51,12 @@ export default function ProductPage({ dataArr, setDataArr }) {
       })
     );
     setOrderedMessage(false);
+  };
+
+  const keyDown = (e, func) => {
+    if (e.key === "Enter" || e.key === " ") {
+      func();
+    }
   };
 
   useEffect(() => {
@@ -126,7 +130,11 @@ export default function ProductPage({ dataArr, setDataArr }) {
             </div>
           </section>
 
-          <button className={styles.overlay__newOrder} onClick={newOrder}>
+          <button
+            aria-label="new order"
+            className={styles.overlay__newOrder}
+            onClick={newOrder}
+          >
             Start New Order
           </button>
         </div>
@@ -167,6 +175,7 @@ export default function ProductPage({ dataArr, setDataArr }) {
                 </div>
 
                 <button
+                  aria-label="add to cart"
                   className={
                     item.toCart
                       ? styles.desserts__addToCartActive
@@ -183,15 +192,44 @@ export default function ProductPage({ dataArr, setDataArr }) {
                       <div
                         className={styles.desserts__quantityButton}
                         onClick={() => decreaseQuantity(index)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) =>
+                          keyDown(e, () => decreaseQuantity(index))
+                        }
                       >
-                        <img src={minusIcon} alt="decrease item" />
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="10"
+                          height="2"
+                          fill="none"
+                          viewBox="0 0 10 2"
+                        >
+                          <path fill="#fff" d="M0 .375h10v1.25H0V.375Z" />
+                        </svg>
                       </div>
                       <p>{item.quantity}</p>
                       <div
                         className={styles.desserts__quantityButton}
                         onClick={() => increaseQuantity(index)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) =>
+                          keyDown(e, () => increaseQuantity(index))
+                        }
                       >
-                        <img src={addIcon} alt="increase item" />
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="10"
+                          height="10"
+                          fill="none"
+                          viewBox="0 0 10 10"
+                        >
+                          <path
+                            fill="#fff"
+                            d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                          />
+                        </svg>
                       </div>
                     </>
                   ) : (
@@ -212,6 +250,7 @@ export default function ProductPage({ dataArr, setDataArr }) {
         totalAmount={totalAmount}
         setDataArr={setDataArr}
         setOrderedMessage={setOrderedMessage}
+        keyDown={keyDown}
       />
     </div>
   );
