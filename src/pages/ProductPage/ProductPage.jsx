@@ -2,8 +2,49 @@ import styles from "./ProductPage.module.css";
 
 import cartIcon from "../../assets/icon/icon-add-to-cart.svg";
 import Cart from "../../component/Cart/Cart.jsx";
+import { useEffect, useState } from "react";
 
-export default function ProductPage({ data }) {
+import minusIcon from "../../assets/icon/icon-decrement-quantity.svg";
+import addIcon from "../../assets/icon/icon-increment-quantity.svg";
+
+export default function ProductPage({ dataArr, setDataArr }) {
+  const [cartArr, setCartArr] = useState([]);
+
+  const addToCart = (index) => {
+    let newDataArr;
+
+    setDataArr((prev) => {
+      newDataArr = prev.map((item, i) =>
+        i === index ? { ...item, toCart: true, quantity: 1 } : item
+      );
+      return newDataArr;
+    });
+
+    setCartArr((prev) => [...prev, newDataArr[index]]);
+  };
+
+  const increaseQuantity = (index) => {
+    let newDataArr;
+
+    setDataArr((prev) => {
+      newDataArr = prev.map((item, i) =>
+        i === index ? { ...item, quantity: item.quantity + 1 } : item
+      );
+
+      return newDataArr;
+    });
+
+    setCartArr((prev) =>
+      prev.map((item) =>
+        item.id === newDataArr[index].id ? { ...newDataArr[index] } : item
+      )
+    );
+  };
+
+  useEffect(() => {
+    console.log(cartArr);
+  }, [dataArr]);
+
   return (
     <div className={styles.desserts}>
       <div className={styles.desserts__wrapper}>
@@ -12,9 +53,9 @@ export default function ProductPage({ data }) {
         </header>
 
         <section className={styles.desserts__section}>
-          {data.map((item, index) => {
+          {dataArr.map((item, index) => {
             return (
-              <div key={index} className={styles.desserts__item}>
+              <div key={item.id} className={styles.desserts__item}>
                 <div className={styles.desserts__imageWrapper}>
                   <picture>
                     <source
@@ -40,9 +81,37 @@ export default function ProductPage({ data }) {
                   </p>
                 </div>
 
-                <button className={styles.desserts__addToCart}>
-                  <img src={cartIcon} alt="cart icon" />
-                  Add to Cart
+                <button
+                  className={
+                    item.toCart
+                      ? styles.desserts__addToCartActive
+                      : styles.desserts__addToCart
+                  }
+                  onClick={() => {
+                    if (item.toCart === false) {
+                      addToCart(index);
+                    }
+                  }}
+                >
+                  {item.toCart ? (
+                    <>
+                      <div className={styles.desserts__quantityButton}>
+                        <img src={minusIcon} alt="decrease item" />
+                      </div>
+                      <p>{item.quantity}</p>
+                      <div
+                        className={styles.desserts__quantityButton}
+                        onClick={() => increaseQuantity(index)}
+                      >
+                        <img src={addIcon} alt="increase item" />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <img src={cartIcon} alt="cart icon" />
+                      Add to Cart
+                    </>
+                  )}
                 </button>
               </div>
             );

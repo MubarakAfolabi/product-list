@@ -1,7 +1,7 @@
 import "./App.css";
 import ProductPage from "./pages/ProductPage/ProductPage.jsx";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import waffleThumbnail from "./assets/images/image-waffle-thumbnail.jpg";
 import waffleMobile from "./assets/images/image-waffle-mobile.jpg";
@@ -151,13 +151,15 @@ const data = [
 ];
 
 function App() {
-  useEffect(() => {
-    console.log(data);
+  const [dataArr, setDataArr] = useState(() => {
+    return data.map((item, index) => {
+      return { ...item, id: index + 1, toCart: false, quantity: 0 };
+    });
   });
 
   return (
     <div className="app">
-      <ProductPage data={data} />;
+      <ProductPage dataArr={dataArr} setDataArr={setDataArr} />
     </div>
   );
 }
