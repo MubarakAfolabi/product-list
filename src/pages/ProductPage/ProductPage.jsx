@@ -1,11 +1,17 @@
 import styles from "./ProductPage.module.css";
+import { useState, useEffect } from "react";
 
 import cartIcon from "../../assets/icon/icon-add-to-cart.svg";
 import Cart from "../../component/Cart/Cart.jsx";
 import minusIcon from "../../assets/icon/icon-decrement-quantity.svg";
 import addIcon from "../../assets/icon/icon-increment-quantity.svg";
+import checkIcon from "../../assets/icon/icon-order-confirmed.svg";
 
 export default function ProductPage({ dataArr, setDataArr }) {
+  const [cart, setCart] = useState([]);
+  const [totalAmount, setTotalAmount] = useState(0);
+  const [orderedMessage, setOrderedMessage] = useState(false);
+
   const addToCart = (index) => {
     setDataArr((prev) =>
       prev.map((item, i) =>
@@ -39,8 +45,93 @@ export default function ProductPage({ dataArr, setDataArr }) {
     });
   };
 
+  const newOrder = () => {
+    setCart([]);
+    setDataArr((prev) =>
+      prev.map((item) => {
+        return { ...item, quantity: 0, toCart: false };
+      })
+    );
+    setOrderedMessage(false);
+  };
+
+  useEffect(() => {
+    const filteredArr = dataArr.filter((item) => item.toCart === true);
+    const total = filteredArr.reduce(
+      (curr, item) => curr + item.quantity * item.price,
+      0
+    );
+
+    setCart(filteredArr);
+    setTotalAmount(total);
+  }, [dataArr]);
+
   return (
     <div className={styles.desserts}>
+      <div
+        className={
+          orderedMessage ? styles.desserts__overlay : styles.desserts__noOverlay
+        }
+      >
+        <div className={styles.desserts__overlayContent}>
+          <header className={styles.overlay__header}>
+            <div>
+              <img src={checkIcon} alt="order confirmed" />
+            </div>
+            <h1 className={styles.overlay__title}>Order Confirmed</h1>
+            <p className={styles.overlay__subtitle}>
+              We hope you enjoy your food!
+            </p>
+          </header>
+
+          <section className={styles.overlay__section}>
+            <ul className={styles.overlay__list}>
+              {cart.map((item, index) => {
+                return (
+                  <div key={item.id} className={styles.overlay__itemWrapper}>
+                    {index !== 0 && <hr className={styles.overlay__break} />}
+                    <li key={item.id} className={styles.overlay__item}>
+                      <div className={styles.overlay__itemContent}>
+                        <img src={item.image.thumbnail} alt="item thumbnail" />
+                        <div className={styles.overlay__itemInfo}>
+                          <p className={styles.overlay__itemName}>
+                            {item.name}
+                          </p>
+                          <div className={styles.overlay__itemDetails}>
+                            <p className={styles.overlay__itemQuantity}>
+                              {item.quantity}x
+                            </p>
+                            <p className={styles.overlay__price}>
+                              @ ${item.price.toFixed(2)}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <p className={styles.overlay__itemTotal}>
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </p>
+                    </li>
+                  </div>
+                );
+              })}
+            </ul>
+
+            <hr className={styles.overlay__break} />
+
+            <div className={styles.overlay__total}>
+              <p className={styles.overlay__totalLabel}>Order Total</p>
+              <p className={styles.overlay__totalAmount}>
+                ${totalAmount.toFixed(2)}
+              </p>
+            </div>
+          </section>
+
+          <button className={styles.overlay__newOrder} onClick={newOrder}>
+            Start New Order
+          </button>
+        </div>
+      </div>
+
       <div className={styles.desserts__wrapper}>
         <header>
           <h1 className={styles.desserts__title}>Desserts</h1>
@@ -116,7 +207,12 @@ export default function ProductPage({ dataArr, setDataArr }) {
         </section>
       </div>
 
-      <Cart dataArr={dataArr} setDataArr={setDataArr} />
+      <Cart
+        cart={cart}
+        totalAmount={totalAmount}
+        setDataArr={setDataArr}
+        setOrderedMessage={setOrderedMessage}
+      />
     </div>
   );
 }

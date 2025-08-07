@@ -5,6 +5,163 @@
   gap: 2rem;
 }
 
+.desserts__overlay {
+  background-color: hsla(0, 0%, 0%, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding-top: 5rem;
+  display: flex;
+}
+.desserts__noOverlay {
+  display: none;
+}
+
+.desserts__overlayContent {
+  /* overflow-y: auto; */
+
+  flex: 1;
+  background-color: white;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.overlay__itemWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.overlay__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.overlay__title {
+  color: hsl(14, 65%, 9%);
+  font-size: 2.5rem;
+}
+
+.overlay__subtitle {
+  color: hsl(7, 20%, 60%);
+  /* font-weight: 500; */
+  font-size: 1rem;
+}
+
+.overlay__section {
+  overflow: auto;
+  background-color: hsl(13, 31%, 94%);
+  max-height: 25rem;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.overlay__section::-webkit-scrollbar {
+  width: 8px;
+}
+.overlay__section::-webkit-scrollbar-track {
+  background-color: transparent;
+  border-radius: 1rem;
+}
+.overlay__section::-webkit-scrollbar-thumb {
+  background-color: hsl(14, 25%, 72%);
+  border-radius: 1rem;
+}
+
+.overlay__section::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(12, 20%, 44%);
+}
+
+.overlay__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.overlay__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.overlay__itemContent {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.overlay__itemContent img {
+  height: 4rem;
+  border-radius: 0.5rem;
+}
+
+.overlay__itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.overlay__itemName,
+.overlay__itemTotal {
+  color: hsl(14, 65%, 9%);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.overlay__itemQuantity {
+  font-weight: 600;
+  color: hsl(14, 86%, 42%);
+}
+
+.overlay__price {
+  color: hsl(7, 20%, 60%);
+}
+
+.overlay__itemDetails {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.overlay__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.overlay__totalLabel {
+  color: hsl(14, 65%, 9%);
+  font-size: 1.1rem;
+}
+
+.overlay__totalAmount {
+  color: hsl(14, 65%, 9%);
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.overlay__newOrder {
+  color: white;
+  background-color: hsl(14, 86%, 42%);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 1.5rem 0;
+  border: none;
+  border-radius: 37.5px;
+  cursor: pointer;
+}
+
 .desserts__wrapper {
   display: flex;
   flex-direction: column;
@@ -118,6 +275,18 @@
 
   .desserts__section {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+
+  .desserts__overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+  }
+
+  .desserts__overlayContent {
+    /* max-height: 40rem; */
+    max-width: 30rem;
+    border-radius: 2rem;
   }
 }
 

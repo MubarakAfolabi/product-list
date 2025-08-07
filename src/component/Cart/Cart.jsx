@@ -3,30 +3,20 @@ import styles from "./Cart.module.css";
 import emptyImg from "../../assets/images/illustration-empty-cart.svg";
 import deleteIcon from "../../assets/icon/icon-remove-item.svg";
 import carbonNeutalIcon from "../../assets/icon/icon-carbon-neutral.svg";
-import { useEffect, useState } from "react";
 
-export default function Cart({ dataArr, setDataArr }) {
-  const [cart, setCart] = useState([]);
-  const [totalAmount, setTotalAmount] = useState();
-
-  const deleteItem = (id) => {
+export default function Cart({
+  cart,
+  totalAmount,
+  setDataArr,
+  setOrderedMessage,
+}) {
+  const deleteCartItem = (id) => {
     setDataArr((prev) =>
       prev.map((item) =>
         id === item.id ? { ...item, quantity: 0, toCart: false } : item
       )
     );
   };
-
-  useEffect(() => {
-    const filteredArr = dataArr.filter((item) => item.toCart === true);
-    const total = cart.reduce(
-      (curr, item) => curr + item.quantity * item.price,
-      0
-    );
-
-    setCart(filteredArr);
-    setTotalAmount(total);
-  }, [dataArr, cart]);
 
   return (
     <>
@@ -63,7 +53,7 @@ export default function Cart({ dataArr, setDataArr }) {
                       </div>
                       <div
                         className={styles.cart__delete}
-                        onClick={() => deleteItem(item.id)}
+                        onClick={() => deleteCartItem(item.id)}
                       >
                         <img src={deleteIcon} alt="delete item" />
                       </div>
@@ -89,7 +79,10 @@ export default function Cart({ dataArr, setDataArr }) {
               </p>
             </div>
 
-            <button className={styles.cart__confirmButton}>
+            <button
+              className={styles.cart__confirmButton}
+              onClick={() => setOrderedMessage(true)}
+            >
               Confirm Order
             </button>
           </>
